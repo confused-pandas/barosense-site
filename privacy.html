@@ -24,7 +24,7 @@
 
   <main class="container legal">
     <h1>Privacy Policy</h1>
-    <p><strong>Effective Date:</strong> December 19, 2026</p>
+    <p><strong>Effective Date:</strong> December 21, 2026</p>
 
     <div class="notice">
       <strong>Short version:</strong> BaroSense is built privacy-first. We do not require an account, we do not run third-party ad or tracking SDKs, and your symptom journal is stored locally on your device.
@@ -33,8 +33,8 @@
     <h2>1. Data Stored On Your Device</h2>
     <p>All symptom logs, severity ratings, medication notes, custom alert thresholds, and generated PDF reports are stored strictly on your device using Apple's local SwiftData storage. BaroSense does not transmit your symptom journal to our servers.</p>
 
-    <h2>2. Location Data</h2>
-    <p>If you grant Location permission, BaroSense uses your approximate coordinates solely to fetch local barometric pressure forecasts from Apple WeatherKit or Open-Meteo. Coordinates are never sold, shared with advertisers, or stored on a BaroSense backend server.</p>
+    <h2>2. Location Data &amp; Cloud Push Alerts</h2>
+    <p>If you grant Location permission, BaroSense uses your approximate coordinates to fetch local barometric pressure forecasts from Apple WeatherKit or Open-Meteo. If you enable Push Notifications, BaroSense registers your anonymous Apple Push Notification (APNs) device token, a coarse city-level grid coordinate rounded to 0.1&deg; (~11 km — never your exact GPS address), your city name, language, timezone offset, and alert thresholds on our European push relay (Cloudflare Workers / D1 in Western Europe) solely to deliver timely storm alerts and daily briefings even when the app is closed. This anonymous record contains zero personal identity data and is automatically deleted if you turn off alerts or remain inactive for 45 days. Coordinates are never sold or shared with advertisers.</p>
 
     <h2>3. Barometer Sensor Data</h2>
     <p>If you grant Motion &amp; Fitness access, BaroSense reads your iPhone's built-in barometer (`CMAltimeter`) strictly in real time on-device to show current local atmospheric pressure. Sensor readings are never uploaded.</p>
@@ -45,6 +45,7 @@
     <h2>5. Third-Party Services</h2>
     <ul>
       <li><strong>Apple WeatherKit / Open-Meteo:</strong> Receives anonymous latitude/longitude coordinates strictly to return hourly atmospheric pressure, humidity, and temperature forecasts.</li>
+      <li><strong>Apple Push Notification service (APNs) &amp; Cloudflare Workers (WEUR):</strong> Delivers optional barometric drop alerts and morning briefings using only an anonymous device token and 0.1&deg; (~11 km) coarse grid coordinates.</li>
       <li><strong>Apple App Store (StoreKit):</strong> Handles billing, trials, and subscription entitlement verification.</li>
     </ul>
 
